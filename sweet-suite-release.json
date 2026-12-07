@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "appId": "find-that-text",
+  "name": "Find That Text",
+  "downloads": [
+    {
+      "version": "1.8.0",
+      "os": "macos",
+      "arch": "arm64",
+      "format": "dmg",
+      "url": "https://github.com/MichaelBrandonFalk/Find-That-Text/releases/download/v1.8.0/Find-That-Text-v1.8.0-macOS-Apple-Silicon.dmg",
+      "sha256": "82a4baec21188c9bee9386a213b14c0473e6b28d0eb16b37a81899744d9773dc"
+    },
+    {
+      "version": "1.8.1",
+      "os": "windows",
+      "arch": "x64",
+      "format": "zip",
+      "url": "https://github.com/MichaelBrandonFalk/Find-That-Text/releases/download/v1.8.1/Find-That-Text-v1.8.1-Windows-x64.zip",
+      "sha256": "89b463c6b58c6822851f22197a4fd9e61282ee76c8b5dc94bdbda2a302d86c3a"
+    },
+    {
+      "version": "1.8.1",
+      "os": "linux",
+      "arch": "x64",
+      "format": "tar.gz",
+      "url": "https://github.com/MichaelBrandonFalk/Find-That-Text/releases/download/v1.8.1/Find-That-Text-v1.8.1-Linux-x64.tar.gz",
+      "sha256": "aca3b496373cca3dc6b06c768b25c38ea6661a05f9263224baa35eeec4e088c0"
+    }
+  ]
+}

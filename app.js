@@ -31,7 +31,26 @@
     return;
   }
 
-  fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, {
+  fetch("sweet-suite-release.json", { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error("No release manifest");
+      return response.json();
+    })
+    .then((manifest) => {
+      if (manifest.appId !== "find-that-text" || manifest.schemaVersion !== 1) {
+        throw new Error("Unexpected release manifest");
+      }
+      const find = (os) => manifest.downloads.find((item) => item.os === os);
+      const mac = find("macos");
+      const windows = find("windows");
+      const linux = find("linux");
+      if (!mac || !windows || !linux) throw new Error("Incomplete release manifest");
+      download.href = mac.url;
+      windowsDownload.href = windows.url;
+      linuxDownload.href = linux.url;
+      status.textContent = `Mac ${mac.version} · Windows ${windows.version} · Linux ${linux.version}`;
+    })
+    .catch(() => fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, {
     headers: { Accept: "application/vnd.github+json" },
   })
     .then((response) => {
@@ -60,5 +79,5 @@
       windowsDownload.href = latestUrl;
       linuxDownload.href = latestUrl;
       status.textContent = "Release metadata is unavailable. The button opens the latest GitHub Release.";
-    });
+    }));
 })();
