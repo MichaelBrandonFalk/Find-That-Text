@@ -4,8 +4,31 @@ from pathlib import Path
 import importlib.util
 
 from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, copy_metadata
+from PyInstaller.utils.win32.versioninfo import (
+    VSVersionInfo, FixedFileInfo, StringFileInfo, StringTable, StringStruct,
+    VarFileInfo, VarStruct,
+)
 
 project_root = Path(SPECPATH).parent
+version = (project_root / "VERSION").read_text(encoding="utf-8").strip()
+version_parts = tuple(int(part) for part in version.split("."))
+if len(version_parts) != 3 or any(part > 65535 for part in version_parts):
+    raise ValueError(f"Invalid Windows version: {version}")
+version_info = VSVersionInfo(
+    ffi=FixedFileInfo(filevers=(*version_parts, 0), prodvers=(*version_parts, 0)),
+    kids=[
+        StringFileInfo([StringTable("040904B0", [
+            StringStruct("CompanyName", "Find That Text Contributors"),
+            StringStruct("FileDescription", "Find That Text"),
+            StringStruct("FileVersion", version),
+            StringStruct("InternalName", "Find That Text"),
+            StringStruct("OriginalFilename", "Find That Text.exe"),
+            StringStruct("ProductName", "Find That Text"),
+            StringStruct("ProductVersion", version),
+        ])]),
+        VarFileInfo([VarStruct("Translation", [1033, 1200])]),
+    ],
+)
 datas = [
     (str(project_root / "VERSION"), "."),
     (str(project_root / "PRIVACY.md"), "."),
@@ -71,6 +94,7 @@ exe = EXE(
     exclude_binaries=True,
     name="Find That Text",
     icon=str(project_root / "packaging" / "FindThatText.ico"),
+    version=version_info,
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

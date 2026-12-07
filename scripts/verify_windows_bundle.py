@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import json
 import subprocess
 import sys
 from fractions import Fraction
@@ -34,6 +35,16 @@ def main() -> int:
     executable = bundle / "Find That Text.exe"
     if not executable.is_file():
         raise FileNotFoundError(executable)
+    version = (Path(__file__).resolve().parents[1] / "VERSION").read_text(encoding="utf-8").strip()
+    metadata = json.loads((bundle / "app-version.json").read_text(encoding="utf-8"))
+    if metadata != {"appId": "find-that-text", "version": version}:
+        raise RuntimeError(f"Incorrect portable metadata: {metadata}")
+    result = subprocess.run(
+        ["powershell", "-NoProfile", "-Command", f"(Get-Item -LiteralPath '{executable}').VersionInfo.ProductVersion"],
+        capture_output=True, text=True, check=True,
+    )
+    if result.stdout.strip() != version:
+        raise RuntimeError(f"Incorrect executable ProductVersion: {result.stdout.strip()}")
     for library_name in ("mklml.dll", "libiomp5md.dll"):
         library = bundle / "_internal" / "paddle" / "libs" / library_name
         if not library.is_file():

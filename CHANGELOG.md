@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+
+- Added portable `app-version.json` metadata beside the Windows and Linux executables.
+- Added Windows executable ProductVersion metadata and a verified Sweet Suite release manifest workflow.
+- macOS remains on the verified 1.8.0 DMG; platform versions are tracked independently in the manifest.
+
 ## 1.8.0
 
 - Added a self-contained Linux x64 archive with bundled OCR models and verified it on Ubuntu 22.04 and 24.04 runners.

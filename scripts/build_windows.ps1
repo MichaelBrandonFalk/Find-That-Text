@@ -19,6 +19,9 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python -m PyInstaller --clean --noconfirm packaging/FindThatTextWindows.spec
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+python scripts/write_app_version.py "dist/Find That Text/app-version.json"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 $version = (Get-Content VERSION -Raw).Trim()
 $archive = Join-Path $root "dist/Find-That-Text-v$version-Windows-x64.zip"
 Compress-Archive -Path (Join-Path $root "dist/Find That Text") -DestinationPath $archive -Force

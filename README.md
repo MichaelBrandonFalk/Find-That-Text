@@ -6,6 +6,8 @@ Find That Text is a free, open-source desktop utility for subtitle and localizat
 
 ## Download
 
+Sweet Suite can read the [machine-readable release manifest](https://michaelbrandonfalk.github.io/Find-That-Text/sweet-suite-release.json). The app ID is `find-that-text`. On macOS the installed `.app` has bundle ID `org.findthattext.app` and a bundle version. Windows and Linux downloads are portable folders, not registered installers or DEB packages; each includes `app-version.json` beside the executable with its app ID and version. Their display name and executable name are `Find That Text` (with `.exe` on Windows).
+
 Download the Apple Silicon DMG, Windows x64 ZIP, or Linux x64 archive from the [latest GitHub Release](https://github.com/MichaelBrandonFalk/Find-That-Text/releases/latest), or visit the [Find That Text website](https://michaelbrandonfalk.github.io/Find-That-Text/). For Windows, extract the entire ZIP and run `Find That Text.exe` from the extracted folder. On Linux, extract the `.tar.gz` and run the `Find That Text` executable inside the extracted folder. No Python installation or model download is needed. The Windows build is unsigned, so Windows SmartScreen may ask you to confirm before opening it.
 
 ## What It Finds

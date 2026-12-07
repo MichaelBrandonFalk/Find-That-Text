@@ -4,6 +4,8 @@ set -euo pipefail
 bundle="$(cd "$1" && pwd)"
 executable="$bundle/Find That Text"
 test -x "$executable"
+expected_version="$(tr -d '\r\n' < "$(dirname "$0")/../VERSION")"
+python3 -c 'import json,sys; data=json.load(open(sys.argv[1], encoding="utf-8")); assert data == {"appId": "find-that-text", "version": sys.argv[2]}, data' "$bundle/app-version.json" "$expected_version"
 test -f "$bundle/_internal/libmklml_intel.so"
 test -f "$bundle/_internal/libxcb-icccm.so.4"
 test -f "$bundle/_internal/libxcb-keysyms.so.1"

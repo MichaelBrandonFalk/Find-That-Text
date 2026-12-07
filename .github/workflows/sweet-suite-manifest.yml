@@ -1,0 +1,31 @@
+name: Publish Sweet Suite release manifest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate published downloads and generate manifest
+        run: python3 scripts/generate_sweet_suite_manifest.py --output "$RUNNER_TEMP/sweet-suite-release.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+      - name: Publish manifest and platform-specific download links
+        run: |
+          cp "$RUNNER_TEMP/sweet-suite-release.json" pages/sweet-suite-release.json
+          cp site/app.js pages/app.js
+          cd pages
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add sweet-suite-release.json app.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Sweet Suite release manifest"
+            git push origin HEAD:gh-pages
+          fi
